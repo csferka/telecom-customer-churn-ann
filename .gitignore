@@ -1,0 +1,29 @@
+# Environments
+.venv/
+venv/
+env/
+
+# Python / Jupyter caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Datasets (downloaded by `python -m src.train --download-only`)
+data/raw/
+data/*.csv
+
+# Trained model binaries (re-create with `python -m src.train`)
+models/*.keras
+models/*.h5
+models/*.joblib
+models/*.pkl
+
+# Smoke-test output
+outputs/smoke/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

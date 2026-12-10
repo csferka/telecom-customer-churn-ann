@@ -1,0 +1,329 @@
+{
+  "created_utc": "2026-11-04T14:51:31+00:00",
+  "dataset": {
+    "url": "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv",
+    "sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+    "rows": 7043
+  },
+  "split_sizes": {
+    "train": 4929,
+    "validation": 1057,
+    "test": 1057
+  },
+  "feature_columns": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "numeric_features": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "categorical_features": [
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "category_options": {
+    "gender": [
+      "Female",
+      "Male"
+    ],
+    "SeniorCitizen": [
+      "No",
+      "Yes"
+    ],
+    "Partner": [
+      "No",
+      "Yes"
+    ],
+    "Dependents": [
+      "No",
+      "Yes"
+    ],
+    "PhoneService": [
+      "No",
+      "Yes"
+    ],
+    "MultipleLines": [
+      "No",
+      "No phone service",
+      "Yes"
+    ],
+    "InternetService": [
+      "DSL",
+      "Fiber optic",
+      "No"
+    ],
+    "OnlineSecurity": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "OnlineBackup": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "DeviceProtection": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "TechSupport": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "StreamingTV": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "StreamingMovies": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "Contract": [
+      "Month-to-month",
+      "One year",
+      "Two year"
+    ],
+    "PaperlessBilling": [
+      "No",
+      "Yes"
+    ],
+    "PaymentMethod": [
+      "Bank transfer (automatic)",
+      "Credit card (automatic)",
+      "Electronic check",
+      "Mailed check"
+    ]
+  },
+  "numeric_ranges": {
+    "tenure": {
+      "min": 0.0,
+      "max": 72.0,
+      "median": 29.0
+    },
+    "MonthlyCharges": {
+      "min": 18.4,
+      "max": 118.75,
+      "median": 70.4
+    },
+    "TotalCharges": {
+      "min": 0.0,
+      "max": 8684.8,
+      "median": 1398.25
+    }
+  },
+  "n_model_inputs": 46,
+  "classification_threshold": 0.5,
+  "risk_thresholds": {
+    "low_upper": 0.3,
+    "medium_upper": 0.6
+  },
+  "epochs_trained": 30,
+  "train_seconds": 21.4,
+  "metrics": {
+    "validation": {
+      "logistic_regression": {
+        "accuracy": 0.7947019867549668,
+        "precision": 0.6415929203539823,
+        "recall": 0.5160142348754448,
+        "f1": 0.571992110453649,
+        "roc_auc": 0.8297501559232491,
+        "confusion_matrix": {
+          "tn": 695,
+          "fp": 81,
+          "fn": 136,
+          "tp": 145
+        },
+        "threshold": 0.5,
+        "n": 1057
+      },
+      "ann": {
+        "accuracy": 0.793755912961211,
+        "precision": 0.6551724137931034,
+        "recall": 0.47330960854092524,
+        "f1": 0.5495867768595041,
+        "roc_auc": 0.8278011153098287,
+        "confusion_matrix": {
+          "tn": 706,
+          "fp": 70,
+          "fn": 148,
+          "tp": 133
+        },
+        "threshold": 0.5,
+        "n": 1057
+      }
+    },
+    "test": {
+      "logistic_regression": {
+        "accuracy": 0.8079470198675497,
+        "precision": 0.6584362139917695,
+        "recall": 0.5714285714285714,
+        "f1": 0.6118546845124283,
+        "roc_auc": 0.8504021879021879,
+        "confusion_matrix": {
+          "tn": 694,
+          "fp": 83,
+          "fn": 120,
+          "tp": 160
+        },
+        "threshold": 0.5,
+        "n": 1057
+      },
+      "ann": {
+        "accuracy": 0.793755912961211,
+        "precision": 0.6347826086956522,
+        "recall": 0.5214285714285715,
+        "f1": 0.5725490196078431,
+        "roc_auc": 0.8449416252987683,
+        "confusion_matrix": {
+          "tn": 693,
+          "fp": 84,
+          "fn": 134,
+          "tp": 146
+        },
+        "threshold": 0.5,
+        "n": 1057
+      }
+    }
+  },
+  "permutation_importance": [
+    {
+      "feature": "tenure",
+      "auc_drop_mean": 0.04569957712814869,
+      "auc_drop_std": 0.008918578135828551
+    },
+    {
+      "feature": "Contract",
+      "auc_drop_mean": 0.041080621437764406,
+      "auc_drop_std": 0.005623586552551756
+    },
+    {
+      "feature": "TotalCharges",
+      "auc_drop_mean": 0.014659404302261559,
+      "auc_drop_std": 0.0022781555030237013
+    },
+    {
+      "feature": "InternetService",
+      "auc_drop_mean": 0.014639639639639745,
+      "auc_drop_std": 0.002502492991724223
+    },
+    {
+      "feature": "MonthlyCharges",
+      "auc_drop_mean": 0.00759284794999091,
+      "auc_drop_std": 0.0017373024077559983
+    },
+    {
+      "feature": "OnlineSecurity",
+      "auc_drop_mean": 0.005845743702886641,
+      "auc_drop_std": 0.0022202188199621953
+    },
+    {
+      "feature": "MultipleLines",
+      "auc_drop_mean": 0.004562419562419651,
+      "auc_drop_std": 0.002164513233665857
+    },
+    {
+      "feature": "OnlineBackup",
+      "auc_drop_mean": 0.003219801434087266,
+      "auc_drop_std": 0.0008659379997446923
+    },
+    {
+      "feature": "StreamingTV",
+      "auc_drop_mean": 0.001881779738922651,
+      "auc_drop_std": 0.0015726683825335595
+    },
+    {
+      "feature": "PaperlessBilling",
+      "auc_drop_mean": 0.001762272476558291,
+      "auc_drop_std": 0.0012559642399530117
+    },
+    {
+      "feature": "SeniorCitizen",
+      "auc_drop_mean": 0.0017333149476008503,
+      "auc_drop_std": 0.0005003833454910798
+    },
+    {
+      "feature": "StreamingMovies",
+      "auc_drop_mean": 0.0010029417172275456,
+      "auc_drop_std": 0.0013403876900849152
+    },
+    {
+      "feature": "PaymentMethod",
+      "auc_drop_mean": 0.0005235337378195704,
+      "auc_drop_std": 0.003362345183334994
+    },
+    {
+      "feature": "gender",
+      "auc_drop_mean": 0.0002711895569039724,
+      "auc_drop_std": 0.00027174212405030296
+    },
+    {
+      "feature": "Partner",
+      "auc_drop_mean": -0.00021465342893902672,
+      "auc_drop_std": 0.00032491483489031014
+    },
+    {
+      "feature": "PhoneService",
+      "auc_drop_mean": -0.0006880860452287418,
+      "auc_drop_std": 0.0007484195852802234
+    },
+    {
+      "feature": "DeviceProtection",
+      "auc_drop_mean": -0.0008397683397681988,
+      "auc_drop_std": 0.0006970375343198513
+    },
+    {
+      "feature": "Dependents",
+      "auc_drop_mean": -0.0009197462768890441,
+      "auc_drop_std": 0.0009367012047867972
+    },
+    {
+      "feature": "TechSupport",
+      "auc_drop_mean": -0.0012221915793342974,
+      "auc_drop_std": 0.0015103933942414605
+    }
+  ],
+  "versions": {
+    "python": "3.11.13",
+    "tensorflow": "2.16.2",
+    "keras": "3.15.1",
+    "scikit_learn": "1.9.1",
+    "numpy": "1.26.4"
+  }
+}
